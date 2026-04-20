@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Medical Disease Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <span>MedPredict AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="about-hero">
+            <h1>About This System</h1>
+            <p class="subtitle">Symptom-Based Disease Prediction with Fail-Safe Intelligence</p>
+        </section>
+
+        <section class="about-content">
+            <div class="about-card">
+                <h2>🎯 Project Overview</h2>
+                <p>
+                    This is an <strong>academic research project</strong> titled 
+                    <em>"Symptom-Based Disease Prediction System with Fail-Safe Intelligence"</em>. 
+                    The system allows users to enter symptoms in natural language and predicts diseases 
+                    <strong>only when confidence is sufficient</strong>.
+                </p>
+                <p>
+                    Unlike traditional prediction systems that always output a result, this system 
+                    implements intelligent refusal mechanisms to avoid misleading predictions.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2>🔬 Core Features</h2>
+                
+                <div class="feature-section">
+                    <h3>1. Fail-Safe Intelligence Mode</h3>
+                    <p>The system <strong>refuses to predict</strong> when:</p>
+                    <ul>
+                        <li>Too few symptoms are provided (minimum 2 required)</li>
+                        <li>Symptoms overlap across too many diseases (high ambiguity)</li>
+                        <li>Top disease probabilities are very close (low confidence gap)</li>
+                        <li>Overall prediction confidence is below threshold</li>
+                    </ul>
+                    <p class="highlight">
+                        <strong>Key Principle:</strong> It's better to say "I don't know" than to give 
+                        a misleading prediction. This reflects responsible AI design in medical applications.
+                    </p>
+                </div>
+
+                <div class="feature-section">
+                    <h3>2. Symptom Discriminativeness Score</h3>
+                    <p>
+                        Evaluates the <strong>diagnostic strength of the input symptoms</strong>, 
+                        not the user. The system analyzes:
+                    </p>
+                    <ul>
+                        <li>How many diseases share the given symptoms</li>
+                        <li>Whether symptoms are common or disease-specific</li>
+                        <li>Severity weighting of symptoms</li>
+                    </ul>
+                    <p>The score is classified as:</p>
+                    <ul>
+                        <li><strong>High Discriminative Power:</strong> Symptoms effectively narrow down diseases</li>
+                        <li><strong>Moderate Discriminative Power:</strong> Some diagnostic value</li>
+                        <li><strong>Low Discriminative Power:</strong> Common symptoms across many diseases</li>
+                    </ul>
+                    <p class="note">
+                        Note: This score is provided even when fail-safe mode is triggered, 
+                        helping users understand why a prediction was withheld.
+                    </p>
+                </div>
+
+                <div class="feature-section">
+                    <h3>3. Natural Language Processing</h3>
+                    <p>
+                        Users can enter symptoms in everyday language. The system extracts and normalizes 
+                        medical symptom terms automatically.
+                    </p>
+                </div>
+
+                <div class="feature-section">
+                    <h3>4. Confidence-Based Prediction</h3>
+                    <p>
+                        When predictions are made, they include:
+                    </p>
+                    <ul>
+                        <li>Disease name and confidence level</li>
+                        <li>Medical description</li>
+                        <li>Matched symptoms vs. all typical symptoms</li>
+                        <li>General precautions (no medicines or dosages)</li>
+                        <li>Alternative possibilities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>🗄️ Dataset</h2>
+                <p>The system uses a custom disease-symptom database containing:</p>
+                <ul>
+                    <li><strong>41 diseases</strong> across multiple medical categories</li>
+                    <li><strong>130+ unique symptoms</strong> with severity weights</li>
+                    <li><strong>Disease descriptions</strong> sourced from medical literature</li>
+                    <li><strong>General precautions</strong> for each condition</li>
+                </ul>
+                <p class="note">
+                    Data sources include medical databases and validated symptom-disease associations.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2>⚙️ Technology Stack</h2>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>Python 3.x</li>
+                            <li>Flask (REST API)</li>
+                            <li>Pandas & NumPy (data processing)</li>
+                            <li>Custom ML algorithms</li>
+                        </ul>
+                    </div>
+                    <div class="tech-item">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3 (responsive design)</li>
+                            <li>JavaScript (Fetch API)</li>
+                            <li>Clean medical UI theme</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>🎓 Ethical Considerations</h2>
+                <div class="ethics-section">
+                    <h3>Why Fail-Safe Intelligence Matters</h3>
+                    <p>
+                        In medical AI systems, <strong>false confidence is more dangerous than uncertainty</strong>. 
+                        This project demonstrates:
+                    </p>
+                    <ul>
+                        <li><strong>Responsible AI:</strong> Knowing when not to predict</li>
+                        <li><strong>Transparency:</strong> Explaining why predictions are withheld</li>
+                        <li><strong>User Safety:</strong> Preventing reliance on low-confidence results</li>
+                        <li><strong>Educational Value:</strong> Teaching limitations of automated diagnosis</li>
+                    </ul>
+                </div>
+
+                <div class="ethics-section">
+                    <h3>Limitations</h3>
+                    <ul>
+                        <li>Limited to 41 diseases in current database</li>
+                        <li>Cannot handle rare or complex conditions</li>
+                        <li>Requires clear symptom descriptions</li>
+                        <li>Does not consider patient history or test results</li>
+                        <li><strong>NOT a replacement for medical professionals</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>📊 System Architecture</h2>
+                <div class="architecture">
+                    <div class="arch-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Input Processing</h4>
+                            <p>Natural language symptom extraction and normalization</p>
+                        </div>
+                    </div>
+                    <div class="arch-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Discriminativeness Analysis</h4>
+                            <p>Evaluate quality and specificity of symptoms</p>
+                        </div>
+                    </div>
+                    <div class="arch-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Disease Matching</h4>
+                            <p>Calculate confidence scores for each disease</p>
+                        </div>
+                    </div>
+                    <div class="arch-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Fail-Safe Check</h4>
+                            <p>Verify prediction confidence meets thresholds</p>
+                        </div>
+                    </div>
+                    <div class="arch-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Output</h4>
+                            <p>Return prediction or refusal with explanation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card disclaimer-section">
+                <h2>⚠️ Important Disclaimer</h2>
+                <div class="disclaimer-box">
+                    <p>
+                        <strong>This system is for EDUCATIONAL and RESEARCH purposes ONLY.</strong>
+                    </p>
+                    <p>
+                        It is NOT intended for:
+                    </p>
+                    <ul>
+                        <li>Medical diagnosis or treatment decisions</li>
+                        <li>Self-diagnosis or self-medication</li>
+                        <li>Replacing professional medical advice</li>
+                        <li>Emergency medical situations</li>
+                    </ul>
+                    <p class="disclaimer-emphasis">
+                        Always consult qualified healthcare professionals for medical concerns. 
+                        If you have a medical emergency, call your local emergency number immediately.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>🚀 Future Enhancements</h2>
+                <ul>
+                    <li>Expand disease database to cover more conditions</li>
+                    <li>Add symptom duration and severity as input parameters</li>
+                    <li>Implement ensemble ML models for better accuracy</li>
+                    <li>Include age, gender, and medical history factors</li>
+                    <li>Multi-language support</li>
+                    <li>Integration with medical knowledge graphs</li>
+                    <li>Explainable AI visualizations</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2>📧 Contact & Feedback</h2>
+                <p>
+                    This project is part of an academic research initiative. 
+                    For questions, feedback, or collaboration opportunities, please contact 
+                    the development team through your institution's research portal.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Medical Disease Prediction System | Academic Research Project</p>
+        <p>Developed with Fail-Safe Intelligence & Symptom Discriminativeness Analysis</p>
+    </footer>
+</body>
+</html>

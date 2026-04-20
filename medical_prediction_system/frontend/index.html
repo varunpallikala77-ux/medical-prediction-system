@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Disease Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+                <span>MedPredict AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Symptom-Based Disease Prediction System</h1>
+            <p class="subtitle">Enter your symptoms in natural language for intelligent disease analysis</p>
+            <div class="disclaimer-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>For Educational & Research Purposes Only - Not a Diagnostic Tool</span>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-card">
+                <h2>Describe Your Symptoms</h2>
+                <p class="help-text">Enter symptoms in natural language (e.g., "I have fever, headache, and cough")</p>
+                
+                <div class="input-group">
+                    <textarea 
+                        id="symptom-input" 
+                        placeholder="Example: fever, tiredness, body ache, headache..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button id="predict-btn" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Analyze Symptoms
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <div class="examples">
+                    <p class="examples-title">Example symptoms:</p>
+                    <div class="example-tags">
+                        <span class="tag" onclick="fillExample('itching, skin rash, nodal skin eruptions')">Skin condition</span>
+                        <span class="tag" onclick="fillExample('continuous sneezing, chills, fatigue')">Allergy symptoms</span>
+                        <span class="tag" onclick="fillExample('stomach pain, acidity, vomiting')">Digestive issues</span>
+                        <span class="tag" onclick="fillExample('fever, headache, muscle pain')">Flu-like symptoms</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Analyzing symptoms...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <!-- Extracted Symptoms -->
+            <div class="result-card">
+                <h3>Detected Symptoms</h3>
+                <div id="extracted-symptoms" class="symptom-chips"></div>
+            </div>
+
+            <!-- Discriminativeness Score -->
+            <div class="result-card">
+                <h3>
+                    Input Quality Assessment
+                    <svg class="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </h3>
+                <div class="discriminative-score">
+                    <div class="score-badge" id="score-badge">
+                        <span id="score-label"></span>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="score-fill"></div>
+                    </div>
+                    <p class="score-explanation" id="score-explanation"></p>
+                </div>
+            </div>
+
+            <!-- Fail-Safe or Prediction -->
+            <div id="fail-safe-section" class="result-card fail-safe-card hidden">
+                <div class="fail-safe-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <h3>Prediction Withheld</h3>
+                <p class="fail-safe-message">
+                    The provided symptoms are insufficient to confidently distinguish a disease.
+                    To avoid misleading results, the system has refrained from making a prediction.
+                </p>
+                <div class="fail-safe-reason">
+                    <strong>Reason:</strong>
+                    <p id="fail-safe-reason-text"></p>
+                </div>
+                <div class="suggestions">
+                    <strong>Suggestions:</strong>
+                    <ul id="suggestions-list"></ul>
+                </div>
+            </div>
+
+            <div id="prediction-section" class="hidden">
+                <!-- Prediction Result -->
+                <div class="result-card prediction-card">
+                    <div class="prediction-header">
+                        <h3>Predicted Condition</h3>
+                        <div class="confidence-badge" id="confidence-badge">
+                            <span id="confidence-value"></span>
+                        </div>
+                    </div>
+                    <h2 class="disease-name" id="disease-name"></h2>
+                    <p class="disease-description" id="disease-description"></p>
+                </div>
+
+                <!-- Matched Symptoms -->
+                <div class="result-card">
+                    <h3>Symptom Analysis</h3>
+                    <div class="symptom-match">
+                        <h4>Your Matched Symptoms</h4>
+                        <div id="matched-symptoms" class="symptom-chips"></div>
+                    </div>
+                    <div class="symptom-match">
+                        <h4>Other Common Symptoms of This Condition</h4>
+                        <div id="all-symptoms" class="symptom-chips other-symptoms"></div>
+                    </div>
+                </div>
+
+                <!-- Precautions -->
+                <div class="result-card">
+                    <h3>General Precautions</h3>
+                    <div class="precautions-list" id="precautions-list"></div>
+                </div>
+
+                <!-- Alternative Predictions -->
+                <div id="alternatives-section" class="result-card hidden">
+                    <h3>Alternative Possibilities</h3>
+                    <p class="help-text">Other conditions with similar symptoms:</p>
+                    <div id="alternatives-list" class="alternatives-list"></div>
+                </div>
+            </div>
+
+            <!-- Medical Disclaimer -->
+            <div class="disclaimer-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div>
+                    <strong>Important Medical Disclaimer</strong>
+                    <p>This system is for educational and research purposes only. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Medical Disease Prediction System | Academic Research Project</p>
+        <p>Developed with Fail-Safe Intelligence & Symptom Discriminativeness Analysis</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
